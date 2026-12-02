@@ -2,11 +2,12 @@ import { ArrowRight, Eye, FileText, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../app/AuthContext";
+import { StatusBanner } from "../components/StatusBanner";
 import { ClassicResumePreview } from "../features/resumes/ClassicResumePreview";
 import { SAMPLE_RESUME_CONTENT, SAMPLE_RESUME_TITLE } from "../features/resumes/sampleResume";
 
 export function LandingPage() {
-  const { user } = useAuth();
+  const { user, sessionNotice, clearSessionNotice } = useAuth();
   const [sampleModalOpen, setSampleModalOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const seeSampleButtonRef = useRef<HTMLButtonElement>(null);
@@ -69,6 +70,24 @@ export function LandingPage() {
       </header>
 
       <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-8 lg:py-12">
+        {sessionNotice ? (
+          <div className="mb-6">
+            <StatusBanner
+              tone="error"
+              message={sessionNotice}
+              action={
+                <button
+                  type="button"
+                  onClick={clearSessionNotice}
+                  className="min-h-[44px] rounded-lg border border-control-border bg-paper px-3 py-1.5 text-xs font-semibold text-aubergine hover:bg-warm-white"
+                >
+                  Dismiss
+                </button>
+              }
+            />
+          </div>
+        ) : null}
+
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <section className="space-y-6 lg:col-span-6">
             <h1 className="font-[family-name:var(--font-display)] text-[40px] font-bold leading-[1.06] tracking-tight text-warm-white sm:text-[48px] lg:text-[72px]">
@@ -152,6 +171,23 @@ export function LandingPage() {
 
             <div className="overflow-y-auto p-4 sm:p-6">
               <ClassicResumePreview content={SAMPLE_RESUME_CONTENT} />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-divider bg-paper px-5 py-3">
+              <button
+                type="button"
+                onClick={closeModal}
+                className="min-h-[44px] rounded-lg border border-control-border bg-paper px-4 py-2 text-sm font-semibold text-aubergine hover:bg-warm-white"
+              >
+                Close
+              </button>
+              <Link
+                to={createTarget}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-coral px-4 py-2 text-sm font-semibold text-aubergine hover:bg-coral-hover"
+              >
+                <span>Create a resume</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

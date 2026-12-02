@@ -16,8 +16,10 @@ export function RequireAuth() {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    const returnTo = `${location.pathname}${location.search}`;
+    return <Navigate to="/login" replace state={{ from: returnTo }} />;
   }
 
-  return <Outlet />;
+  // Keying by user.id guarantees any private component state resets on account change or sign-out.
+  return <Outlet key={user.id} />;
 }
